@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mesa do Mestre</title>
+<meta name="theme-color" content="#6e5f70">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#e9e7ee;--surface:#fff;--panel:#d9dce3;--bar:#6e5f70;--onbar:#fff;--ink:#1f2227;--muted:#5d636c;--accent:#7a58a3;--line:#c9ccd4;--ok:#2f7d5b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bar)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2c3035;--surface:#3b4148;--panel:#4b525a;--bar:#5a4c5d;--ink:#f1f2f4;--muted:#aeb4bc;--accent:#c0a4ea;--line:#575e67;--ok:#7bd1a8}}
+:root[data-theme="dark"]{--bg:#2c3035;--surface:#3b4148;--panel:#4b525a;--bar:#5a4c5d;--ink:#f1f2f4;--muted:#aeb4bc;--accent:#c0a4ea;--line:#575e67;--ok:#7bd1a8}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Nunito","Segoe UI",Roboto,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{background:var(--bar);color:var(--onbar);display:flex;align-items:center;gap:8px;padding:12px 14px;min-height:56px}
+header h1{font-size:1.2rem;margin:0;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.back{background:#ffffff26;color:var(--onbar);width:38px;height:38px;border-radius:12px;font-size:1.3rem}
+main{flex:1;overflow-y:auto;padding:16px;max-width:560px;width:100%;margin:0 auto}
+nav{background:var(--bar);display:flex;justify-content:center;gap:4px;padding:6px 10px}
+nav button{flex:1;max-width:170px;background:none;color:#ffffffb8;padding:10px 2px;font-size:.88rem;border-radius:14px;font-weight:700}
+nav button.on{background:#ffffff26;color:#fff}
+.create{width:100%;display:flex;align-items:center;justify-content:space-between;background:var(--panel);border-radius:16px;padding:14px 18px;font-size:1.15rem;font-weight:700;margin-bottom:16px}
+.create svg{width:34px;height:34px}
+.card{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:16px;padding:12px;margin-bottom:10px;border:1px solid var(--line);width:100%;text-align:left}
+.card .t{flex:1;min-width:0}.card b{display:block;overflow:hidden;text-overflow:ellipsis}
+.card small,.muted{color:var(--muted)}
+.av{width:48px;height:48px;border-radius:14px;background:var(--panel);object-fit:cover;display:grid;place-items:center;font-weight:800;flex:none;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.mini{background:var(--panel);border-radius:10px;padding:7px 10px;font-size:.85rem;font-weight:700}
+.mini.bad{color:#c0392b}
+.grp{margin:18px 0 8px;display:flex;align-items:center;gap:8px;background:none;font-weight:800;width:100%;padding:4px 2px}
+.grp i{margin-left:auto;font-style:normal;color:var(--muted);font-weight:600;font-size:.85rem}
+.empty{text-align:center;color:var(--muted);padding:34px 10px}
+.top{display:flex;gap:14px;align-items:flex-start}
+.photo{flex:1;aspect-ratio:1;max-width:330px;border:5px solid var(--ink);border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--bg);overflow:hidden;padding:0;font-weight:700}
+.photo svg{width:46%;max-width:130px}
+.photo img{width:100%;height:100%;object-fit:cover}
+.side{display:flex;flex-direction:column;gap:14px;width:74px}
+.sb{background:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:700;font-size:.95rem}
+.sb .ic{width:46px;height:46px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-size:1.3rem;font-weight:800}
+.sb svg{width:28px;height:28px;fill:var(--ink)}
+.who{margin:18px 2px 14px}.who b{font-size:1.4rem;display:block}
+.act{width:100%;display:flex;align-items:center;justify-content:space-between;background:var(--panel);border-radius:16px;padding:16px 20px;margin-bottom:12px;font-size:1.2rem;font-weight:700}
+.act span:last-child{font-size:1.45rem;color:var(--accent)}
+.act:active{transform:scale(.98)}
+#modal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:20}
+#modal.on{display:flex}
+.sheet{background:var(--surface);width:100%;max-width:560px;max-height:92%;overflow-y:auto;border-radius:24px 24px 0 0;padding:20px;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.sheet h2{margin:0 0 14px;font-size:1.25rem}
+label{display:block;font-weight:700;font-size:.9rem;margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+textarea{min-height:90px;resize:vertical}
+.btns{display:flex;gap:10px;margin-top:18px}
+.btns button{flex:1;padding:13px;border-radius:14px;font-weight:800}
+.pri{background:var(--accent);color:#1f1530}.ghost{background:var(--panel)}.danger{background:none;color:#c0392b;width:100%;margin-top:10px;padding:10px;font-weight:700}
+.arow{display:flex;gap:6px;margin-bottom:8px}.arow .an{flex:2}.arow .ab{flex:1}.arow button{background:var(--panel);width:42px;border-radius:12px;font-size:1.2rem}
+.arow .hdl{background:none;width:30px;flex:none;touch-action:none;color:var(--muted);cursor:grab;user-select:none;-webkit-user-select:none}
+.arow.drag{opacity:.85;box-shadow:0 6px 18px #0007;background:var(--surface);border-radius:12px;position:relative;z-index:5;user-select:none}
+.sec{background:var(--bg);border:1px dashed var(--line);border-radius:14px;padding:10px;margin-bottom:10px}
+.sec.over{border-color:var(--accent);border-style:solid}
+.sech{display:flex;gap:6px;align-items:center;margin-bottom:8px;font-weight:800}
+.sech input{flex:1}
+.srows{min-height:44px}
+.hr{text-align:right;flex:none}.hr small{display:block;color:var(--muted)}.hn{display:block;font-size:1.7rem;font-weight:900;line-height:1;color:var(--accent)}.hn.max{color:var(--ok)}.hn.min{color:#c0392b}
+.hbar{display:flex;gap:8px;align-items:center;margin-bottom:12px}.hbar select{flex:1}
+.sh{margin:20px 2px 10px;font-weight:800;font-size:1.05rem;color:var(--accent)}
+.dr{display:flex;align-items:center;gap:10px;margin-bottom:8px}.dr span{flex:1;font-weight:600}.dr input{width:110px}
+.res{text-align:center;padding:10px 0 4px}
+.res .n{font-size:6rem;font-weight:900;line-height:1;color:var(--accent);animation:pop .35s ease-out}
+.res .eq{font-size:1.1rem;color:var(--muted);margin-top:10px}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.res .n{animation:none}}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;display:none;z-index:30;max-width:90%}
+</style>
+</head>
+<body>
+<header id="hd"></header>
+<main id="mn"></main>
+<nav id="nv"></nav>
+<div id="modal"></div><div id="toast"></div>
+<input type="file" accept="image/*" id="fi" hidden><input type="file" accept="image/*" id="ef" hidden>
+<script>
+const $=s=>document.querySelector(s);
+const PLUS='<svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/></svg>';
+const PEN='<svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>';
+let S={worlds:[]};
+try{S=JSON.parse(localStorage.getItem('mestre-rpg')||'null')||S}catch(e){}
+let ui={view:'home',w:null,tab:'chars',c:null},tmpPhoto,tmpFor;
+const save=()=>{try{localStorage.setItem('mestre-rpg',JSON.stringify(S))}catch(e){toast('Sem espaço para salvar. Use fotos menores.')}};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const W=()=>S.worlds.find(w=>w.id===ui.w);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clamp=(v,d)=>{v=parseInt(v);return isNaN(v)?d:Math.min(1000,Math.max(1,v))};
+const baseOf=(p,a)=>a.base||p.base;
+const dieOf=(c,p,a)=>c.dice[a.id]||baseOf(p,a);
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2600)}
+function modal(title,body,ok,okLabel='Salvar',cancel='Cancelar'){const m=$('#modal');m.innerHTML=`<div class="sheet" role="dialog"><h2>${title}</h2><div>${body}</div><div class="btns"><button class="ghost" data-a="close">${cancel}</button>${ok?`<button class="pri" data-a="ok">${okLabel}</button>`:''}</div></div>`;m._ok=ok;m.classList.add('on')}
+const close=()=>{$('#modal').classList.remove('on');tmpPhoto=undefined};
+function ask(text,fn){modal('Tem certeza?',`<p>${text}</p>`,()=>{fn()},'Excluir')}
+const field=(l,i)=>`<label>${l}</label>${i}`;
+
+function render(){
+ const w=W(),c=ui.view==='char'?w.chars.find(x=>x.id===ui.c):null;
+ let title='Mundos',main='';
+ if(ui.view==='home')main=home();
+ else if(ui.view==='world'){title=w.name;main=ui.tab==='chars'?chars(w):ui.tab==='hist'?hist(w):presets(w)}
+ else{title=c.name;main=charView(w,c)}
+ $('#hd').innerHTML=(ui.view!=='home'?'<button class="back" data-a="back" aria-label="Voltar">‹</button>':'')+`<h1>${esc(title)}</h1>`;
+ $('#mn').innerHTML=main;
+ const inW=ui.view!=='home';
+ $('#nv').innerHTML=`<button data-a="home" class="${!inW?'on':''}">Mundos</button>`+(inW?`<button data-a="tab" data-t="chars" class="${ui.view==='world'&&ui.tab==='chars'?'on':''}">Personagens</button><button data-a="tab" data-t="presets" class="${ui.view==='world'&&ui.tab==='presets'?'on':''}">Presets</button><button data-a="tab" data-t="hist" class="${ui.view==='world'&&ui.tab==='hist'?'on':''}">Histórico</button>`:'');
+}
+const create=(l,a)=>`<button class="create" data-a="${a}"><span>${l}</span>${PLUS}</button>`;
+let ip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e});
+const instCard=()=>matchMedia('(display-mode: standalone)').matches?'':`<div class="card"><div class="t"><b>Instalar no celular</b><small>Tela cheia e sem internet</small></div><button class="mini" data-a="install">Instalar</button><button class="mini" data-a="dl">Baixar</button></div>`;
+function home(){
+ return create('Criar mundo','newWorld')+instCard()+(S.worlds.length?S.worlds.map(w=>`<div class="card"><button class="t" data-a="openWorld" data-id="${w.id}" style="background:none;text-align:left"><b>${esc(w.name)}</b><small>${w.chars.length} personagens · ${w.presets.length} presets</small></button><button class="mini bad" data-a="delWorld" data-id="${w.id}">Excluir</button></div>`).join(''):'<div class="empty">Nenhum mundo ainda.<br>Crie um para cada RPG que vocês jogam.</div>');
+}
+const avatar=c=>`<div class="av">${c.photo?`<img src="${c.photo}" alt="">`:esc(c.name[0]||'?').toUpperCase()}</div>`;
+function chars(w){
+ const row=c=>{const p=w.presets.find(x=>x.id===c.presetId);return `<button class="card" data-a="openChar" data-id="${c.id}">${avatar(c)}<div class="t"><b>${esc(c.name)}</b><small>${esc(p?.name||'—')}</small></div></button>`};
+ let h=create('Criar personagem','newChar')+`<button class="mini" data-a="newGroup" style="margin-bottom:6px">+ Criar grupo</button>`;
+ const loose=w.chars.filter(c=>!w.groups.some(g=>g.id===c.groupId));
+ h+=`<div style="margin-top:12px">${loose.map(row).join('')}</div>`;
+ w.groups.forEach(g=>{const m=w.chars.filter(c=>c.groupId===g.id);h+=`<button class="grp" data-a="toggleGroup" data-id="${g.id}">${g.min?'▸':'▾'} ${esc(g.name)}<i>${m.length}</i><span class="mini bad" data-a="delGroup" data-id="${g.id}">Excluir</span></button>`+(g.min?'':m.map(row).join('')||'<div class="muted" style="margin-bottom:8px">Grupo vazio</div>')});
+ if(!w.chars.length)h+='<div class="empty">Sem personagens. Crie um preset primeiro e depois o personagem.</div>';
+ return h;
+}
+function logRoll(c,p,a,n,b,r,eq){const w=W();w.history=w.history||[];const sec=(p.sections||[]).find(s=>s.id&&s.id===a.sectionId);
+ w.history.unshift({t:Date.now(),cid:c.id,c:c.name,a:(sec?sec.name+' · ':'')+a.name,n,b,r,eq});
+ if(w.history.length>300)w.history.length=300;save()}
+function hist(w){
+ const f=ui.hf||'',all=w.history||[],list=all.filter(x=>!f||x.cid===f);
+ const bar=`<div class="hbar"><select id="hf" aria-label="Filtrar por personagem"><option value="">Todos os personagens</option>${w.chars.map(c=>`<option value="${c.id}" ${c.id===f?'selected':''}>${esc(c.name)}</option>`).join('')}</select>${all.length?'<button class="mini bad" data-a="clearHist">Limpar</button>':''}</div>`;
+ const fmt=t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+ return bar+(list.map(x=>`<div class="card"><div class="t"><b>${esc(w.chars.find(c=>c.id===x.cid)?.name||x.c)}</b><small>${esc(x.a)} · ${fmt(x.t)}</small></div><div class="hr"><span class="hn${x.r===x.n?' max':x.r===1?' min':''}">${x.r}</span><small>D${x.n}${x.n!==x.b?' ≈ '+x.eq+' no D'+x.b:''}</small></div></div>`).join('')||'<div class="empty">Nenhuma rolagem ainda.<br>Cada dado que você girar aparece aqui.</div>');
+}
+function presets(w){
+ return create('Criar preset','newPreset')+(w.presets.length?w.presets.map(p=>`<div class="card"><div class="t"><b>${esc(p.name)}</b><small>${p.kind} · base D${p.base} · ${p.actions.length} ações${(p.sections||[]).length?' · '+p.sections.length+' seções':''}</small></div><button class="mini" data-a="editPreset" data-id="${p.id}">Editar</button><button class="mini" data-a="copyPreset" data-id="${p.id}">Copiar</button><button class="mini bad" data-a="delPreset" data-id="${p.id}">×</button></div>`).join(''):'<div class="empty">Nenhum preset. Defina as ações e o dado base.</div>');
+}
+function charView(w,c){
+ const p=w.presets.find(x=>x.id===c.presetId)||{name:'—',actions:[],base:20};
+ return `<div class="top">${c.photo?`<div class="photo"><img src="${c.photo}" alt="Foto de ${esc(c.name)}"></div>`:`<button class="photo" data-a="addPhoto">${PLUS}<span>Adicionar foto</span></button>`}
+ <div class="side"><button class="sb" data-a="info"><span class="ic">!</span>Info.</button><button class="sb" data-a="editChar">${PEN}Editar</button></div></div>
+ <div class="who"><b>Preset: ${esc(p.name)}</b><span class="muted">Personagem: ${esc(c.name)}</span></div>
+ ${actsHtml(c,p)}`;
+}
+
+function showRoll(c,p,a){
+ const n=dieOf(c,p,a),b=baseOf(p,a),r=Math.floor(Math.random()*n)+1,eq=Math.ceil(r*b/n);
+ logRoll(c,p,a,n,b,r,eq);
+ modal((p.sections||[]).filter(s=>s.id===a.sectionId).map(s=>esc(s.name)+' · ').join('')+esc(a.name)+' · D'+n,`<div class="res"><div class="n">${r}</div>${n!==b?`<div class="eq">equivale a ${eq} no D${b}</div>`:''}</div>`,()=>{showRoll(c,p,a);return false},'Rolar de novo','Fechar');
+}
+function readPhoto(file,cb){const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const s=Math.min(1,400/Math.max(i.width,i.height)),k=document.createElement('canvas');k.width=i.width*s;k.height=i.height*s;k.getContext('2d').drawImage(i,0,0,k.width,k.height);cb(k.toDataURL('image/jpeg',.8))};i.src=r.result};r.readAsDataURL(file)}
+const rowHtml=a=>`<div class="arow" data-id="${a?.id||uid()}"><button class="hdl" data-h="1" aria-label="Arrastar">⠿</button><input class="an" placeholder="Ação (ex.: Força)" value="${esc(a?.name)}"><input class="ab" type="number" min="1" max="1000" placeholder="base" value="${a?.base||''}"><button data-a="rmRow" aria-label="Remover">×</button></div>`;
+const secHtml=(s,acts)=>`<div class="sec" data-id="${s.id}">${s.id?`<div class="sech"><input class="sn" placeholder="Nome da seção (ex.: Stand)" value="${esc(s.name)}"><button class="mini bad" data-a="rmSec">Remover</button></div>`:'<div class="sech muted">Principal</div>'}<div class="srows">${acts.map(rowHtml).join('')}</div><button class="mini" data-a="addRow">+ Ação</button></div>`;
+const secsHtml=p=>{const secs=p?.sections||[],acts=p?.actions||[{}];return [{id:'',name:''},...secs].map(s=>secHtml(s,acts.filter(a=>(a.sectionId||'')===s.id))).join('')};
+const bySec=p=>[{id:'',name:''},...(p.sections||[])].map(s=>({s,list:p.actions.filter(a=>(a.sectionId||'')===s.id)})).filter(x=>x.list.length);
+const actsHtml=(c,p)=>bySec(p).map(({s,list})=>(s.id?`<div class="sh">${esc(s.name)}</div>`:'')+list.map(a=>`<button class="act" data-a="roll" data-id="${a.id}"><span>${esc(a.name)}</span><span>D${dieOf(c,p,a)}</span></button>`).join('')).join('')||'<div class="empty">Este preset não tem ações.</div>';
+function presetForm(p){
+ const isNew=!p;
+ modal(isNew?'Novo preset':'Editar preset',field('Nome',`<input id="pn" value="${esc(p?.name)}" placeholder="Ex.: Simples">`)+field('Tipo',`<select id="pk"><option ${p?.kind==='Mestre'?'':'selected'}>Personagem</option><option ${p?.kind==='Mestre'?'selected':''}>Mestre</option></select>`)+field('Dado base geral (D...)',`<input id="pb" type="number" min="1" max="1000" value="${p?.base||20}">`)+`<label>Ações <span class="muted">(segure ⠿ e arraste para reordenar ou mover entre seções; dado base próprio é opcional)</span></label><div id="secs">${secsHtml(p)}</div><button class="mini" data-a="addSec">+ Seção (ex.: Stand)</button>`,()=>{
+  const name=$('#pn').value.trim();if(!name){toast('Dê um nome ao preset');return false}
+  const secs=[],acts=[];
+  document.querySelectorAll('.sec').forEach(s=>{const sid=s.dataset.id;if(sid)secs.push({id:sid,name:s.querySelector('.sn').value.trim()||'Seção'});
+   s.querySelectorAll('.arow').forEach(r=>{const nm=r.querySelector('.an').value.trim();if(nm)acts.push({id:r.dataset.id,name:nm,sectionId:sid,base:r.querySelector('.ab').value?clamp(r.querySelector('.ab').value,0):0})})});
+  const d={name,kind:$('#pk').value,base:clamp($('#pb').value,20),sections:secs,actions:acts},w=W();
+  if(isNew)w.presets.push({id:uid(),...d});else Object.assign(p,d);
+  save();render();
+ });
+}
+
+const A={
+ close,
+ clearHist(){const w=W();ask('O histórico de rolagens deste mundo será apagado.',()=>{w.history=[]})},
+ install(){if(ip){ip.prompt();ip.userChoice.finally(()=>{ip=null});return}
+  modal('Instalar app',location.protocol==='https:'?'<p>No Chrome, toque em ⋮ e escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</p>':'<p>Para instalar, abra o app pelo endereço <b>https://</b> do GitHub Pages, no Chrome. Abrindo o arquivo direto do celular, o Chrome não permite instalar.</p>',null,'','Fechar')},
+ dl(){fetch(location.href.split('#')[0]).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/html'}));a.download='mesa-do-mestre.html';document.body.appendChild(a);a.click();a.remove();toast('Arquivo baixado')}).catch(()=>toast('Não foi possível baixar daqui'))},
+ ok(){const m=$('#modal');if(!m._ok||m._ok()!==false)close();save();render()},
+ home(){ui.view='home';render()},
+ back(){ui.view=ui.view==='char'?'world':'home';render()},
+ tab(d){ui.view='world';ui.tab=d.t;render()},
+ openWorld(d){ui.hf='';ui.w=d.id;ui.view='world';ui.tab='chars';render()},
+ newWorld(){modal('Novo mundo',field('Nome do mundo','<input id="f1" placeholder="Ex.: Black Clover">'),()=>{const n=$('#f1').value.trim();if(!n){toast('Dê um nome ao mundo');return false}S.worlds.push({id:uid(),name:n,groups:[],presets:[],chars:[]})})},
+ delWorld(d){ask('O mundo e tudo dentro dele serão apagados.',()=>{S.worlds=S.worlds.filter(w=>w.id!==d.id)})},
+ newGroup(){modal('Novo grupo',field('Nome do grupo','<input id="f1" placeholder="Ex.: Organização A">'),()=>{const n=$('#f1').value.trim();if(!n)return false;W().groups.push({id:uid(),name:n,min:false})})},
+ toggleGroup(d,e){if(e.dataset.a==='delGroup')return;const g=W().groups.find(x=>x.id===d.id);g.min=!g.min;save();render()},
+ delGroup(d){const w=W();ask('O grupo será removido. Os personagens continuam no mundo.',()=>{w.groups=w.groups.filter(g=>g.id!==d.id)})},
+ newPreset(){presetForm()},
+ editPreset(d){presetForm(W().presets.find(p=>p.id===d.id))},
+ addRow(d,e){e.closest('.sec').querySelector('.srows').insertAdjacentHTML('beforeend',rowHtml())},
+ addSec(){const b=$('#secs');b.insertAdjacentHTML('beforeend',secHtml({id:uid(),name:''},[]));b.lastElementChild.querySelector('.sn').focus()},
+ rmSec(d,e){const s=e.closest('.sec'),main=document.querySelector('.sec[data-id=""] .srows');s.querySelectorAll('.arow').forEach(r=>main.appendChild(r));s.remove()},
+ rmRow(d,e){e.closest('.arow').remove()},
+ delPreset(d){const w=W(),n=w.chars.filter(c=>c.presetId===d.id).length;if(n)return toast('Em uso por '+n+' personagem(ns)');ask('O preset será apagado.',()=>{w.presets=w.presets.filter(p=>p.id!==d.id)})},
+ copyPreset(d){const others=S.worlds.filter(w=>w.id!==ui.w);if(!others.length)return toast('Crie outro mundo para copiar');const p=W().presets.find(x=>x.id===d.id);
+  modal('Copiar preset',field('Para o mundo',`<select id="f1">${others.map(w=>`<option value="${w.id}">${esc(w.name)}</option>`).join('')}</select>`),()=>{const t=S.worlds.find(w=>w.id===$('#f1').value);t.presets.push({...JSON.parse(JSON.stringify(p)),id:uid()});toast('Preset copiado')},'Copiar')},
+ newChar(){const w=W();if(!w.presets.length)return toast('Crie um preset primeiro');
+  modal('Novo personagem',field('Nome','<input id="f1" placeholder="Ex.: Mano Legal">')+field('Preset',`<select id="f2">${w.presets.map(p=>`<option value="${p.id}">${esc(p.name)} (${p.kind})</option>`).join('')}</select>`)+(w.groups.length?field('Grupo (opcional)',`<select id="f3"><option value="">Sem grupo</option>${w.groups.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('')}</select>`):''),()=>{const n=$('#f1').value.trim();if(!n){toast('Dê um nome');return false}
+  const p=w.presets.find(x=>x.id===$('#f2').value),dice={};p.actions.forEach(a=>dice[a.id]=baseOf(p,a));
+  w.chars.push({id:uid(),name:n,presetId:p.id,groupId:$('#f3')?.value||'',photo:'',info:'',dice})},'Criar')},
+ openChar(d){ui.c=d.id;ui.view='char';render()},
+ addPhoto(){tmpFor='char';$('#fi').click()},
+ info(){const c=W().chars.find(x=>x.id===ui.c);modal('Informações',`<p style="white-space:pre-wrap">${c.info?esc(c.info):'<span class="muted">Nada escrito ainda. Toque em Editar para adicionar.</span>'}</p>`,null,'','Fechar')},
+ roll(d){const w=W(),c=w.chars.find(x=>x.id===ui.c),p=w.presets.find(x=>x.id===c.presetId);showRoll(c,p,p.actions.find(a=>a.id===d.id))},
+ editChar(){const w=W(),c=w.chars.find(x=>x.id===ui.c),p=w.presets.find(x=>x.id===c.presetId);
+  modal('Editar personagem',field('Nome',`<input id="f1" value="${esc(c.name)}">`)+(w.groups.length?field('Grupo',`<select id="f3"><option value="">Sem grupo</option>${w.groups.map(g=>`<option value="${g.id}" ${g.id===c.groupId?'selected':''}>${esc(g.name)}</option>`).join('')}</select>`):'')+field('Informações',`<textarea id="f4">${esc(c.info)}</textarea>`)+`<label>Foto</label><div class="btns" style="margin:0"><button class="ghost" data-a="pickPhoto">Escolher foto</button><button class="ghost" data-a="rmPhoto">Remover</button></div><label>Dados (máximo D1000)</label>`+bySec(p).map(({s,list})=>(s.id?`<div class="sh" style="margin:14px 0 8px">${esc(s.name)}</div>`:'')+list.map(a=>`<div class="dr"><span>${esc(a.name)}</span><input class="di" data-id="${a.id}" type="number" min="1" max="1000" value="${dieOf(c,p,a)}"></div>`).join('')).join('')+`<button class="danger" data-a="delChar">Excluir personagem</button>`,()=>{
+   const n=$('#f1').value.trim();if(!n){toast('Dê um nome');return false}
+   c.name=n;c.info=$('#f4').value;if($('#f3'))c.groupId=$('#f3').value;if(tmpPhoto!==undefined)c.photo=tmpPhoto||'';
+   document.querySelectorAll('.di').forEach(i=>{const a=p.actions.find(x=>x.id===i.dataset.id);c.dice[a.id]=clamp(i.value,baseOf(p,a))})})},
+ pickPhoto(){tmpFor='edit';$('#ef').click()},
+ rmPhoto(){tmpPhoto='';toast('Foto será removida ao salvar')},
+ delChar(){const w=W();ask('O personagem será apagado.',()=>{w.chars=w.chars.filter(c=>c.id!==ui.c);ui.view='world'})}
+};
+document.addEventListener('click',ev=>{const e=ev.target.closest('[data-a]');if(!e)return;if(e.dataset.a==='ok'||e.dataset.a==='close'||ev.target.id!=='modal'){ev.stopPropagation()}A[e.dataset.a]?.(e.dataset,e);
+ if(!['ok','close','newWorld','newGroup','newPreset','editPreset','copyPreset','newChar','editChar','info','roll','addRow','rmRow','pickPhoto','rmPhoto','addPhoto','delWorld','delGroup','delPreset','delChar'].includes(e.dataset.a))save()});
+let dg=null;
+document.addEventListener('pointerdown',e=>{const h=e.target.closest('.hdl');if(!h)return;e.preventDefault();dg=h.closest('.arow');dg.classList.add('drag')});
+document.addEventListener('pointermove',e=>{if(!dg)return;
+ const t=document.elementFromPoint(e.clientX,e.clientY);if(!t)return;
+ const r=t.closest('.arow'),s=t.closest('.sec');
+ document.querySelectorAll('.sec.over').forEach(x=>x.classList.remove('over'));
+ if(s)s.classList.add('over');
+ if(r&&r!==dg){const b=r.getBoundingClientRect();r.parentNode.insertBefore(dg,e.clientY<b.top+b.height/2?r:r.nextSibling)}
+ else if(s&&!r)s.querySelector('.srows').appendChild(dg);
+ const sh=$('.sheet');if(sh){const b=sh.getBoundingClientRect();if(e.clientY>b.bottom-50)sh.scrollTop+=12;else if(e.clientY<b.top+50)sh.scrollTop-=12}});
+const endDrag=()=>{if(!dg)return;dg.classList.remove('drag');dg=null;document.querySelectorAll('.sec.over').forEach(x=>x.classList.remove('over'))};
+document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
+document.addEventListener('change',e=>{if(e.target.id==='hf'){ui.hf=e.target.value;render()}});
+$('#fi').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;readPhoto(f,u=>{const c=W().chars.find(x=>x.id===ui.c);c.photo=u;save();render()})});
+$('#ef').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;readPhoto(f,u=>{tmpPhoto=u;toast('Foto escolhida. Toque em Salvar')})});
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
